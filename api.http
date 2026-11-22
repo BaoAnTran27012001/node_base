@@ -2,3 +2,19 @@
 
 ### Get Homepage
 GET {{host}}/users
+
+### Get User by ID
+GET {{host}}/users/2
+
+### Create New User
+POST {{host}}/users
+Content-Type: application/json
+
+{
+  "firstName":"Emily",
+  "lastName":"Jane",
+  "email":"emily.jane@example.com"
+}
+
+### Delete User by ID
+DELETE {{host}}/users/2

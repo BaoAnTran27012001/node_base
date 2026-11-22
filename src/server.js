@@ -1,7 +1,12 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
-import { getUserList } from "./controllers/user.controller";
+import {
+  getUserList,
+  getUserById,
+  register,
+  deleteUser,
+} from "./controllers/user.controller";
 import connectDB from "./config/db";
 // 1
 //  PORT ->Logical Port, Physical Port
@@ -17,7 +22,11 @@ connectDB();
 
 // 2
 // 3: Lập Route
+// REST API
 app.get("/users", getUserList);
+app.post("/users", register);
+app.get("/users/:id", getUserById);
+app.delete("/users/:id", deleteUser);
 const PORT = process.env.PORT || 6969;
 // 4: Khai báo port
 // 5:Chạy server này
