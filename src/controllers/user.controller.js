@@ -96,4 +96,28 @@ const deleteUser = async (req, res) => {
     });
   }
 };
-export { getUserList, getUserById, register, deleteUser };
+const updateUser = async (req, res) => {
+  try {
+    const { firstName, lastName, email } = req.body;
+    const id = Number(req.params.id);
+    const user = await db.User.findByPk(id);
+    if (user) {
+      const updatedUser = await user.update({ firstName, lastName, email });
+      return res.json({
+        success: true,
+        data: updatedUser,
+      });
+    } else {
+      return res.status(400).json({
+        success: true,
+        message: "User Not Found",
+      });
+    }
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+};
+export { getUserList, getUserById, register, deleteUser, updateUser };

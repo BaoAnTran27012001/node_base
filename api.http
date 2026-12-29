@@ -18,3 +18,12 @@ Content-Type: application/json
 
 ### Delete User by ID
 DELETE {{host}}/users/2
+
+### Update User by ID
+PUT {{host}}/users/3
+Content-Type: application/json
+
+{
+  "lastName":"Kent",
+  "email":"emily.johnson@example.com"
+}

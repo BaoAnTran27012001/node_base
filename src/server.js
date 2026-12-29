@@ -5,6 +5,7 @@ import {
   getUserList,
   getUserById,
   register,
+  updateUser,
   deleteUser,
 } from "./controllers/user.controller";
 import connectDB from "./config/db";
@@ -27,6 +28,7 @@ app.get("/users", getUserList);
 app.post("/users", register);
 app.get("/users/:id", getUserById);
 app.delete("/users/:id", deleteUser);
+app.put("/users/:id", updateUser);
 const PORT = process.env.PORT || 6969;
 // 4: Khai báo port
 // 5:Chạy server này
